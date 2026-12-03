@@ -1,6 +1,6 @@
 # LogLens - find all your log problems fast
 
-LogLens is a local script that counts records by log level, and doesn't modify the file or diagnose problems. It is intended for undergraduate computing students and technical interns who understand basic CSV files and have used a terminal. It flags problems in your files, so you can use it to make decisions about your system. 
+LogLens is a local script that counts records by log level, and doesn't modify the file or diagnose problems. It is intended for undergraduate computing students and technical interns who understand basic CSV files and have used a terminal. 
 
 ## Requirements
 - Python 3.10 or newer. Does not require `pip install` or other third party dependencies.
