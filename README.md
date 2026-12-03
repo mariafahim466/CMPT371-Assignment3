@@ -1,4 +1,4 @@
-# LogLens - find all your log problems fast
+# LogLens
 
 LogLens is a local script that counts records by log level, and doesn't modify the file or diagnose problems. It is intended for undergraduate computing students and technical interns who understand basic CSV files and have used a terminal. 
 
