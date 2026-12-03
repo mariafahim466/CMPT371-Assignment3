@@ -3,7 +3,7 @@
 This document covers how to set up and run LogLens on a CSV log file. For an overview of the project itself, please see the [README](../README.md).
 
 ## Before you begin
-
+What you need:
 - Python 3.10 or newer. 
 - A terminal.
 - A CSV log file with column headers named exactly `timestamp`, `level`, and `message`.
