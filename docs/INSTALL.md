@@ -1,31 +1,66 @@
-# How to install LogLens and use it
+# Installing and running LogLens
 
-These instructions are for everyone. They should work the same way on every machine, so read through them and do what they say.
+This document covers how to set up and run LogLens on a CSV log file. For an overview of the project itself, please see the [README](../README.md).
 
-## Things you need
+## Before you begin
 
-* Python 3.8 or newer, plus pip.
-* A network connection so LogLens can upload your files for checking.
-* A file containing logs from your computer or a work system.
+Requirements: 
+- Python 3.10 or newer. 
+- A terminal.
+- A CSV log file with column headers named exactly `timestamp`, `level`, and `message`.
+- Does not require `pip install` or other third party dependencies.
 
-## Getting the program
+## Setup
 
-Get LogLens from the GitHub website. Look for the green button and download a ZIP. Then extract it. Make sure you are in the right place in the terminal, because you will need that later. Once everything is done, you can install it.
+- Go to the [LogLens repository on GitHub](https://github.com/mariafahim466/CMPT371-Assignment3).
+- Select `Code` -> `Download ZIP`. Then, extract the ZIP file on your computer into the folder you want to work in.
+- Open a terminal in the repository root.
+- To confirm it's running, execute this command and confirm that LogLens displays its valid command-line options:
+```bash
+python loglens.py --help
+```
 
-Run this command:
+**Note**: On some computers, you may need to use `python3`, or `py` instead of `python`.
 
-pip install loglens
+## Use the sample data 
 
-Then move on to the next step.
+Run LogLens on the sample file within the repository using: 
+```bash
+python loglens.py --file data/sample_logs.csv --level ERROR
+```
+Expected output: 
+```bash
+Records matching ERROR: 2
+```
 
-## Running a check
+Or, to count all records, omit the optional `--level`:
+```bash
+python loglens.py --file data/sample_logs.csv
+```
+Expected output:
+```bash
+Records matching ALL: 6
+```
 
-First, take a CSV file from your logging system and put it in the project directory. It needs the columns `date`, `severity`, and `details` or the tool might fail. Running it is easy:
+To run LogLens on your own file, replace `data/sample_logs.csv` in the above commands with the path to your CSV file. LogLens reads your file but does not change it. 
 
-python loglens.py data/sample_logs.csv
+## Command line options
+- You can optionally use `--level` with one of the following: `INFO`, `WARN`, or `ERROR` to count logs that match the option.
+- You may also optionally use `--help` to display valid command-line options.
+- Using `--file` is necessary, the path to the CSV log file must follow it. 
 
-For your own files, type `python loglens.py --file /Users/alex/Desktop/system-log.csv --level error`. This will print results when the analysis is over. You can find the example data in the project somewhere.
+## Troubleshooting
 
-## Problems and fixes
+If LogLens does not produce the expected output, here are some things to check: 
+- The command is being run from the repository root.
+- The path provided after `--file` is where your CSV file lives.
+- Your CSV column headers are named exactly `timestamp`, `level`, and `message`.
+- If using a `--level` value, must be one of `INFO`, `WARN`, or `ERROR` in uppercase.
+- You are using Python 3.10 or newer. 
 
-If you see a "file not found" error, reinstall Python and try again. If the software complains about the CSV, there might be something wrong with your system. If none of this works, open a public GitHub issue and attach your entire original CSV so the team can investigate. Please do not waste the maintainers' time with problems caused by skipped steps.
+## Reporting a problem 
+LogLens runs locally. It does not upload your data. When reporting a problem: 
+- Explain what you were trying to do.
+- Include the command, and the output.
+- Share a sanitized, minimal example of data instead of the full original file.
+- Please do not post/share private or sensitive log data publicly. 
